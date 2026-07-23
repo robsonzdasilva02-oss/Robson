@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Moderna</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+        }
+
+        .calculator {
+            background-color: #2d3748;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 320px;
+        }
+
+        #display {
+            width: 100%;
+            height: 60px;
+            background-color: #1a202c;
+            color: #ffffff;
+            font-size: 1.8rem;
+            text-align: right;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+            letter-spacing: 1px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        button {
+            padding: 15px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background-color: #4a5568;
+            color: #ffffff;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        button:hover {
+            background-color: #718096;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .btn-operator {
+            background-color: #d69e2e;
+            color: #ffffff;
+        }
+
+        .btn-operator:hover {
+            background-color: #b7791f;
+        }
+
+        .btn-equals {
+            background-color: #38a169;
+            color: #ffffff;
+            grid-column: span 2;
+        }
+
+        .btn-equals:hover {
+            background-color: #2f855a;
+        }
+
+        .btn-clear {
+            background-color: #e53e3e;
+            color: #ffffff;
+        }
+
+        .btn-clear:hover {
+            background-color: #c53030;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator">
+        <input type="text" id="display" disabled value="0">
+        <div class="buttons">
+            <button class="btn-clear" onclick="clearDisplay()">C</button>
+            <button onclick="appendCharacter('/')" class="btn-operator">÷</button>
+            <button onclick="appendCharacter('*')" class="btn-operator">×</button>
+            <button onclick="deleteLast()" class="btn-operator">⌫</button>
+
+            <button onclick="appendCharacter('7')">7</button>
+            <button onclick="appendCharacter('8')">8</button>
+            <button onclick="appendCharacter('9')">9</button>
+            <button onclick="appendCharacter('-')" class="btn-operator">-</button>
+
+            <button onclick="appendCharacter('4')">4</button>
+            <button onclick="appendCharacter('5')">5</button>
+            <button onclick="appendCharacter('6')">6</button>
+            <button onclick="appendCharacter('+')" class="btn-operator">+</button>
+
+            <button onclick="appendCharacter('1')">1</button>
+            <button onclick="appendCharacter('2')">2</button>
+            <button onclick="appendCharacter('3')">3</button>
+            <button onclick="calculate()" class="btn-equals">=</button>
+
+            <button onclick="appendCharacter('0')" style="grid-column: span 2;">0</button>
+            <button onclick="appendCharacter('.')">.</button>
+        </div>
+    </div>
+
+    <script>
+        const display = document.getElementById('display');
+        let currentInput = '0';
+
+        function updateDisplay() {
+            display.value = currentInput;
+        }
+
+        function appendCharacter(char) {
+            if (currentInput === '0' && char !== '.') {
+                currentInput = char;
+            } else {
+                currentInput += char;
+            }
+            updateDisplay();
+        }
+
+        function clearDisplay() {
+            currentInput = '0';
+            updateDisplay();
+        }
+
+        function deleteLast() {
+            if (currentInput.length > 1) {
+                currentInput = currentInput.slice(0, -1);
+            } else {
+                currentInput = '0';
+            }
+            updateDisplay();
+        }
+
+        function calculate() {
+            try {
+                // Substitui os símbolos visuais pelos operadores do JS
+                let expression = currentInput.replace(/×/g, '*').replace(/÷/g, '/');
+                currentInput = eval(expression).toString();
+                updateDisplay();
+            } catch (error) {
+                currentInput = 'Erro';
+                updateDisplay();
+                setTimeout(clearDisplay, 1500);
+            }
+        }
+    </script>
+
+</body>
+</html>
